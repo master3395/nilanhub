@@ -7,7 +7,7 @@ body:
       value: |
         Use this when install fails with unsupported device, or when adding catalog coverage.
         Never paste real LAN IPs (use `192.168.1.50`). Never paste installer passwords.
-        Checklist: [CONTRIBUTING.md](https://github.com/master3395/veista-nilan/blob/master/CONTRIBUTING.md#register-dump-checklist)
+        Checklist: [CONTRIBUTING.md](https://github.com/master3395/nilanhub/blob/master/CONTRIBUTING.md#register-dump-checklist)
   - type: dropdown
     id: segment
     attributes:

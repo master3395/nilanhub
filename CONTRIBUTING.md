@@ -8,18 +8,18 @@ Please also read:
 - [Security Policy](SECURITY.md)
 - [Accessibility](ACCESSIBILITY.md)
 
-## Branch targets (this fork)
+## Branch targets
 
-Working fork: https://github.com/master3395/veista-nilan
+NilanHub repository: https://github.com/master3395/nilanhub
 
-- Day-to-day CTS700 Compact P work lives on fork **`master`**
+- Day-to-day CTS700 Compact P work lives on **`master`**
 - Upstream project: https://github.com/veista/nilan
 - Open a pull request to `veista/nilan` only when the change is ready and tested
 - Prefer public issues/PRs for non-security topics; use private vulnerability reporting for security
 
 Do not open drive-by PRs against unrelated branches.
 
-### Maintainer expectations (fork)
+### Maintainer expectations
 
 - Default branch should stay protected with required CI checks when collaborators are added
 - Accounts with write access should use MFA
@@ -36,12 +36,12 @@ When adding or changing Modbus registers, update **all** of:
 
 ## Before you open an issue
 
-1. Read previous [issues](https://github.com/veista/nilan/issues), [wiki](https://github.com/veista/nilan/wiki), [discussions](https://github.com/veista/nilan/discussions), and [release notes](https://github.com/veista/nilan/releases).
+1. Read previous [NilanHub issues](https://github.com/master3395/nilanhub/issues) and [release notes](https://github.com/master3395/nilanhub/releases). Upstream history is also on [veista/nilan](https://github.com/veista/nilan/issues).
 2. Check device docs under [`docs/`](docs/README.md) for your controller and model.
 
 ## Reporting CTS700 issues
 
-CTS700 Compact P MVP is developed on this fork first. Still needed: GEO / slave 4 dumps and confirmation of edge firmware maps.
+CTS700 Compact P MVP is developed in NilanHub first. Still needed: GEO / slave 4 dumps and confirmation of edge firmware maps.
 
 Please include:
 
@@ -102,7 +102,7 @@ Open a GitHub issue with the **Unsupported device / register dump** template.
 3. Prefer small, focused commits with a clear why.
 4. Update [`docs/`](docs/README.md) when you add or change device support. Keep leftover operator notes, probe scripts, and comment drafts out of the published tree.
 5. Do not put secrets, real LAN IPs, or credentials in commits or issue text.
-6. Do not use em dash characters (Unicode U+2014) in user-facing docs or README copy for this fork.
+6. Do not use em dash characters (Unicode U+2014) in user-facing docs or README copy.
 
 ## Code notes
 
@@ -117,5 +117,5 @@ By contributing, you agree that your contributions are licensed under the same [
 
 ## Contributors
 
-See [CONTRIBUTORS.md](CONTRIBUTORS.md) for people who shipped code or high-signal testing on this fork (including [Martsola](https://github.com/Martsola) and [mark007](https://github.com/mark007)).
+See [CONTRIBUTORS.md](CONTRIBUTORS.md) for people who shipped code or high-signal testing (including [Martsola](https://github.com/Martsola) and [mark007](https://github.com/mark007)).
 

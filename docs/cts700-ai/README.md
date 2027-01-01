@@ -56,7 +56,7 @@ Thermal lag defaults: **3 h** sense-ahead, **2.5 h** write hold, example flat **
 
 ## Requirements
 
-- Nilan integration on this fork (`master`, CTS700 Compact P Nordic XL board).
+- Nilan integration from NilanHub (`master`, CTS700 Compact P Nordic XL board).
 - Optional helpers used by autotune: `input_number.nilan_fan_percent`, `input_boolean.nilan_auto_mode`, `input_boolean.nilan_cts_write_busy` (omit or stub if you do not have the last one).
 - One Modbus client to the unit. Example docs host: `192.168.1.50:502`.
 - Home Assistant OS reference stack for these packages: Core **2026.11.0**, Supervisor **2026.11.0**, OS **18.5.rc1**, Frontend **20261028.4**.

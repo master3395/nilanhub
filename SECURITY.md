@@ -2,7 +2,7 @@
 
 ## Supported versions
 
-Security fixes are applied on the default branch of this fork (`master`) and released when practical. Prefer the latest release or default branch when testing.
+Security fixes are applied on the default branch of NilanHub (`master`) and released when practical. Prefer the latest release or default branch when testing.
 
 | Version | Supported |
 |---|---|
@@ -18,7 +18,7 @@ Upstream project: https://github.com/veista/nilan
 Prefer one of these private channels:
 
 1. **GitHub Private Vulnerability Reporting** on this repository (Security → Advisories → Report a vulnerability), when enabled.
-2. Contact the fork maintainer via GitHub: [@master3395](https://github.com/master3395)
+2. Contact the maintainer via GitHub: [@master3395](https://github.com/master3395)
 
 Please include:
 

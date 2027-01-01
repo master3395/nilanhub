@@ -1,18 +1,34 @@
-[![hacs_badge](https://img.shields.io/badge/HACS-Default-41BDF5.svg)](https://github.com/hacs/integration)
+[![hacs_badge](https://img.shields.io/badge/HACS-Custom-41BDF5.svg)](https://github.com/hacs/integration)
 
-# Nilan
+# NilanHub
 
-Modbus TCP/RTU integration for Nilan ventilation and Compact units in Home Assistant.
+Modbus TCP/RTU integration for Nilan ventilation, Compact, and heat-pump systems in Home Assistant.
 
 [Docs](docs/README.md) · [Changelog](changelog/README.md) · [Installation](docs/installation.md) · [Dashboards](docs/dashboards.md) · [Contributing](CONTRIBUTING.md) · [Contributors](CONTRIBUTORS.md) · [Security](SECURITY.md) · [Accessibility](ACCESSIBILITY.md) · [Code of Conduct](CODE_OF_CONDUCT.md) · [License](LICENSE)
 
-## Vision (this fork)
+## Repository migration
+
+NilanHub is the standalone Home Assistant repository for this integration.
+
+| Item | URL |
+|---|---|
+| New repository | https://github.com/master3395/nilanhub |
+| Previous repository | https://github.com/master3395/veista-nilan |
+| HACS / Marketplace custom repository | `https://github.com/master3395/nilanhub` |
+
+Existing Home Assistant installs that added `https://github.com/master3395/veista-nilan` as a custom repository should switch to `https://github.com/master3395/nilanhub`. In Marketplace (HA 2026.11+) or HACS: remove the old custom repository, add the new URL with category **Integration**, download **Nilan**, then restart Home Assistant. Config entries for domain `nilan` can stay; only the store source changes.
+
+The previous repository remains as a moved notice. Full steps: [docs/repository-migration.md](docs/repository-migration.md) and [docs/installation.md](docs/installation.md).
+
+This project keeps the Apache License 2.0 and credits the original Nilan integration authors. See [LICENSE](LICENSE) and [CONTRIBUTORS.md](CONTRIBUTORS.md).
+
+## Vision
 
 Ship CTS700 Compact P eras (2015 / Nordic XL / 2018+) beside stable CTS602, document the full [nilan.no/produkter](https://www.nilan.no/produkter) catalog (bolig + næring) via coverage matrices, fix community CTS602 bugs, and keep shared Lovelace **Nilan-only**. GEO / slave 4 and CTS400 stay dump-gated until maps exist.
 
 ## Quick start
 
-1. Install via [Marketplace / HACS](docs/installation.md) (default upstream, or this fork as a custom repository while testing). On Home Assistant **2026.11+** the store UI is labeled **Marketplace** (`/marketplace/...`); older Core still shows **HACS**.
+1. Install via [Marketplace / HACS](docs/installation.md) as a custom repository. On Home Assistant **2026.11+** the store UI is labeled **Marketplace** (`/marketplace/...`); older Core still shows **HACS**.
 2. Add **Nilan** → **TCP** or **Serial** → **Auto-detect** (or choose **CTS602** / **CTS700 2018+** / **CTS700 Nordic XL** / **CTS700 2015** manually).
 3. Confirm the detected board and unit id, or override manually.
 4. Typical unit ids: CTS602 **30**, Compact P CTS700 **1** (TCP port **502**).
@@ -26,17 +42,17 @@ Ship CTS700 Compact P eras (2015 / Nordic XL / 2018+) beside stable CTS602, docu
 
 **CTS700 maps:** era matrix in [cts700 README](docs/cts700/README.md). **2018+** 20xxx ([compact-p](docs/cts700/compact-p.md)), **Nordic XL** hybrid ([compact-p-nordic-xl](docs/cts700/compact-p-nordic-xl.md)), **2015** under 10000 ([legacy-2015](docs/cts700/legacy-2015.md)). Per-board Modbus YAML: [`modbus_yaml/`](modbus_yaml/). **Compact P2** prefers CTS602 ([compact-p2](docs/cts602/compact-p2.md)). Optional lag-aware 24/7 helpers: [CTS700 AI packages](docs/cts700-ai/README.md).
 
-### Install from this fork (Marketplace / HACS custom repository)
+### Install NilanHub (Marketplace / HACS custom repository)
 
-Until CTS700 and related fixes are merged upstream:
+NilanHub is not in the default Marketplace / HACS store. Add it as a custom repository:
 
 1. **Marketplace** (HA 2026.11+) or **HACS** (older) → three-dot menu → **Custom repositories**
-2. URL: `https://github.com/master3395/veista-nilan` (Marketplace custom repository id **1323343841**; deep link `/marketplace/repository/1323343841`)
+2. URL: `https://github.com/master3395/nilanhub` (Marketplace custom repository id **1520903351**; deep link `/marketplace/repository/1520903351`)
 3. Category: **Integration**
 4. Download **Nilan** → restart Home Assistant
-5. If you already had veista/nilan installed, remove the old integration entry first (same domain)
+5. If you already had veista/nilan or the previous `veista-nilan` custom repository installed, switch the custom repository URL first. Remove the old integration config entry only if you need a clean reinstall (same `nilan` domain).
 
-Fork: https://github.com/master3395/veista-nilan (`master`) · full steps: [docs/installation.md](docs/installation.md)
+Repository: https://github.com/master3395/nilanhub (`master`) · full steps: [docs/installation.md](docs/installation.md)
 
 ## Controllers
 
@@ -96,11 +112,11 @@ Full SKU coverage: [docs/catalog/bolig-matrix.md](docs/catalog/bolig-matrix.md) 
 
 ## Contributors
 
-GitHub’s About sidebar on this fork may show “No contributors” even though commit authors are present (API / Insights still list them). Avatars below come from the public contributors API via [contrib.rocks](https://contrib.rocks).
+GitHub’s About sidebar may show “No contributors” even though commit authors are present (API / Insights still list them). Avatars below come from the public contributors API via [contrib.rocks](https://contrib.rocks).
 
-[![Contributors](https://contrib.rocks/image?repo=master3395/veista-nilan)](https://github.com/master3395/veista-nilan/graphs/contributors)
+[![Contributors](https://contrib.rocks/image?repo=master3395/nilanhub)](https://github.com/master3395/nilanhub/graphs/contributors)
 
-Named credits (including feedback that is not in git history): [CONTRIBUTORS.md](CONTRIBUTORS.md).
+Named credits (including feedback that is not in git history): [CONTRIBUTORS.md](CONTRIBUTORS.md). Original Nilan integration work is credited to the upstream authors of [veista/nilan](https://github.com/veista/nilan).
 
 ## Support
 

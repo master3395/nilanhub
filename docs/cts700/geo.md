@@ -1,6 +1,6 @@
 # GEO / slave 4 / space heating (dump-gated)
 
-Floor / GEO / slave 4 maps are **not** claimed as fully supported on this fork until community register dumps exist.
+Floor / GEO / slave 4 maps are **not** claimed as fully supported in NilanHub until community register dumps exist.
 
 ## Status
 

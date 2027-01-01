@@ -6,7 +6,7 @@ Status values:
 
 | Status | Meaning |
 |---|---|
-| `supported` | Known controller path; HMI type or CTS700 map verified in this fork |
+| `supported` | Known controller path; HMI type or CTS700 map verified in NilanHub |
 | `partial` | Connects on a family path; some features (GEO, slave 4, variants) dump-gated |
 | `needs_dump` | Marketing model listed; needs `control_type` / register dump to confirm |
 | `research` | Controller hypothesis from manuals; not live-verified here |

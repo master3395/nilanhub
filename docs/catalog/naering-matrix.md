@@ -2,14 +2,14 @@
 
 Source catalog: [nilan.no/produkter](https://www.nilan.no/produkter) (Næringsløsninger).
 
-Research summary: Comfort 600 / 1200 / commercial Comfort, VPM M2, and VPR lines ship with **CTS602** and open Modbus RS485 (default unit id **30**) per Nilan product pages and gateway docs. Some older residential Comfort units also list **CTS400** for the Nilan App gateway. This fork does **not** invent a CTS400 register map until dumps exist.
+Research summary: Comfort 600 / 1200 / commercial Comfort, VPM M2, and VPR lines ship with **CTS602** and open Modbus RS485 (default unit id **30**) per Nilan product pages and gateway docs. Some older residential Comfort units also list **CTS400** for the Nilan App gateway. NilanHub does **not** invent a CTS400 register map until dumps exist.
 
 | Status | Meaning |
 |---|---|
 | `supported` | Same CTS602 path when HMI type id is already in `CTS602_DEVICE_TYPES` |
 | `partial` | CTS602 board works for known type ids; commercial SKU alias not uniquely typed |
 | `needs_dump` | Needs `control_type` dump to add or map type id |
-| `research` | Manuals say CTS602 (or CTS400); not live-verified on this fork |
+| `research` | Manuals say CTS602 (or CTS400); not live-verified in NilanHub |
 
 | Catalog SKU | Max air (m3/h) | Caps | Controller | Status | Notes |
 |---|---|---|---|---|---|

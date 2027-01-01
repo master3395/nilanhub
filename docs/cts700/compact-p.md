@@ -14,7 +14,7 @@ No RS485 bridge is required for native Ethernet CTS700.
 
 ## Home Assistant setup
 
-1. Install from **Marketplace** (HA 2026.11+) / **HACS** (older), or copy `custom_components/nilan` from this fork (`master`). See [installation.md](../installation.md).
+1. Install from **Marketplace** (HA 2026.11+) / **HACS** (older), or copy `custom_components/nilan` from NilanHub (`master`). See [installation.md](../installation.md).
 2. Add **Nilan** integration.
 3. Choose **TCP**.
 4. Choose **CTS700 (2018+ / Compact P)**.
@@ -44,7 +44,7 @@ https://www.en.nilan.dk/Files/Files/Engelsk/Downloads/7.%20Modbus%20-%20BACnet/2
 
 ## Live HA verification (04/08/2026)
 
-Side-install from this fork `master` on Home Assistant OS, CTS700 Compact P over Modbus TCP (unit id 1, port 502). Existing Modbus YAML was paused for the test so only one poller ran.
+Side-install from NilanHub `master` on Home Assistant OS, CTS700 Compact P over Modbus TCP (unit id 1, port 502). Existing Modbus YAML was paused for the test so only one poller ran.
 
 | Check | Result |
 |---|---|

@@ -1,13 +1,13 @@
 {
   "domain": "nilan",
   "name": "Nilan",
-  "codeowners": ["@veista"],
+  "codeowners": ["@master3395"],
   "config_flow": true,
   "dependencies": ["modbus"],
-  "documentation": "https://github.com/veista/nilan",
+  "documentation": "https://github.com/master3395/nilanhub",
   "integration_type": "hub",
   "iot_class": "local_polling",
-  "issue_tracker": "https://github.com/veista/nilan/issues",
+  "issue_tracker": "https://github.com/master3395/nilanhub/issues",
   "requirements": ["pymodbus>=3.11.1"],
-  "version": "1.3.25"
+  "version": "1.3.26"
 }

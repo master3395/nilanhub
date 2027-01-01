@@ -4,12 +4,12 @@ Generic operator guide for sites running both YAML Modbus and the Nilan custom i
 
 ## Prerequisites
 
-- Nilan fork **1.3.13+** (register probe, Nordic filter entities)
+- NilanHub **1.3.13+** (register probe, Nordic filter entities)
 - Modbus TCP to the unit (typical port **502**, unit id **1** for CTS700, **30** for CTS602)
 
 ## Step 1: Upgrade Nilan
 
-1. **Marketplace** (HA 2026.11+) or **HACS** (older) → Custom repositories → `https://github.com/master3395/veista-nilan` (Marketplace id **1323343841**, path `/marketplace/repository/1323343841`)
+1. **Marketplace** (HA 2026.11+) or **HACS** (older) → Custom repositories → `https://github.com/master3395/nilanhub` (Marketplace id **1520903351**, path `/marketplace/repository/1520903351`)
 2. Update **Nilan** to latest release
 3. Restart Home Assistant
 4. Do **not** add hub until YAML overlap is trimmed or entities disabled

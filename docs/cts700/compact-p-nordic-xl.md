@@ -1,4 +1,4 @@
-# Compact P Køl Polar/Nordic/Arctic (XL) — CTS700 hybrid
+# Compact P Køl Polar/Nordic/Arctic (XL): CTS700 hybrid
 
 Community-proven **CTS700** hybrid Modbus map for Compact P **Køl** Polar / Nordic / Arctic **(XL)** units on **CTS700 LC** boards (Ethernet). Fan user step on **4747** may be classic **101–104** or **percent 0–100** (same as **21771** on some firmwares); the integration maps percent to steps 1–4 via nearest of **20140/42/44/46**.
 

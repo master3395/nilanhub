@@ -1,6 +1,6 @@
 # Installation
 
-## Supported Home Assistant stack (this fork)
+## Supported Home Assistant stack
 
 Validated on **Home Assistant OS** with:
 
@@ -18,17 +18,11 @@ Validated on **Home Assistant OS** with:
 
 Home Assistant **2026.11+** shows the former HACS store UI as **Marketplace** (sidebar / deep links under `/marketplace/...`). The package metadata still lives in [`hacs.json`](../hacs.json); older Core builds still label the same flow **HACS**. Steps below use **Marketplace** first, with HACS notes for pre-2026.11.
 
-CTS700 Compact P Nordic: pause overlapping YAML Modbus for the same unit, then use the Nilan hub. Bypass is status-only over Ethernet; see [cts700/ethernet-limits.md](cts700/ethernet-limits.md). Full dual-path steps: [dual-path-migration.md](dual-path-migration.md).
+CTS700 Compact P Nordic: pause overlapping YAML Modbus for the same unit, then use the Nilan hub. Bypass is status-only over Ethernet; see [cts700/ethernet-limits.md](cts700/ethernet-limits.md). Full dual-path steps: [dual-path-migration.md](dual-path-migration.md). Repository move notes: [repository-migration.md](repository-migration.md).
 
-## Marketplace / HACS (upstream / default store)
+## Marketplace / HACS (default store)
 
-1. Open **Marketplace** (HA 2026.11+) or **HACS** (older Core).
-2. Install **Nilan** from the default store (upstream release).
-3. Restart Home Assistant.
-4. Settings → Devices & services → Add integration → **Nilan**.
-5. Choose **TCP** or **Serial**.
-6. Choose **Auto-detect**, or board type **CTS602** / **CTS700 (2018+)** / **CTS700 Compact P Nordic XL** / **CTS700 (2015 legacy)** manually.
-7. Enter host, port, and unit id (see device docs). For auto-detect you may leave unit id empty (tries **1** then **30**).
+The default Marketplace / HACS store still lists the upstream Nilan package. NilanHub is a separate custom repository. Use the custom repository steps below for this project.
 
 ## Important: do not fight for the bus
 
@@ -36,29 +30,36 @@ CTS700 Compact P Nordic: pause overlapping YAML Modbus for the same unit, then u
 - Do not name a YAML Modbus hub `nilan` (use `nilan_compactpc` or similar). That name blanks some setup menu labels.
 - You can keep YAML for a *different* unit with a different hub name while Nilan manages another.
 
-## Marketplace / HACS (this fork, custom repository)
-
-Use while testing CTS700 MVP and fork fixes before upstream merge.
+## Marketplace / HACS (NilanHub custom repository)
 
 **HA 2026.11+ (Marketplace):**
 
-1. Marketplace → three-dot menu → **Custom repositories** (or open the repo page at `/marketplace/repository/1323343841` on your HA host)
-2. Repository: `https://github.com/master3395/veista-nilan` (custom repository id **1323343841**)
+1. Marketplace → three-dot menu → **Custom repositories** (or open the repo page at `/marketplace/repository/1520903351` on your HA host)
+2. Repository: `https://github.com/master3395/nilanhub` (custom repository id **1520903351**)
 3. Category: **Integration**
 4. Find **Nilan** → Download → restart Home Assistant
-5. Add the integration as above
-6. If an older veista/nilan install exists, remove its config entry first (same `nilan` domain)
+5. Add the integration as below
+6. If an older veista/nilan or previous `veista-nilan` custom repository install exists, switch to this repository URL. Remove the old config entry only if you need a clean reinstall (same `nilan` domain)
 
 **Pre-2026.11 (HACS):**
 
 1. HACS → three-dot menu → **Custom repositories**
-2. Repository: `https://github.com/master3395/veista-nilan`
+2. Repository: `https://github.com/master3395/nilanhub`
 3. Category: **Integration**
 4. Find **Nilan** → Download → restart Home Assistant
-5. Add the integration as above
-6. If an older veista/nilan install exists, remove its config entry first (same `nilan` domain)
+5. Add the integration as below
+6. If an older veista/nilan or previous `veista-nilan` custom repository install exists, switch to this repository URL. Remove the old config entry only if you need a clean reinstall (same `nilan` domain)
 
-Example deep link shape (replace host with your HA): `http://192.168.1.50/marketplace/repository/1323343841`
+Example deep link shape (replace host with your HA): `http://192.168.1.50/marketplace/repository/1520903351`
+
+Existing installs that used `https://github.com/master3395/veista-nilan` must change the custom repository URL. See [repository-migration.md](repository-migration.md).
+
+## Add the integration
+
+1. Settings → Devices & services → Add integration → **Nilan**.
+2. Choose **TCP** or **Serial**.
+3. Choose **Auto-detect**, or board type **CTS602** / **CTS700 (2018+)** / **CTS700 Compact P Nordic XL** / **CTS700 (2015 legacy)** manually.
+4. Enter host, port, and unit id (see device docs). For auto-detect you may leave unit id empty (tries **1** then **30**).
 
 ## Manual
 

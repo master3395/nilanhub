@@ -61,7 +61,7 @@ Catalog pages often say CTS602. If HMI type is **44** / unit id **30**, choose *
 
 ## Unsupported device on CTS602?
 
-Confirm the HMI type string / type id against [cts602/README.md](cts602/README.md). Attach debug logs and plate photos as described in [CONTRIBUTING.md](../CONTRIBUTING.md). Type **32** (VP18 M2) is included on this fork; see [vp18-m2.md](cts602/vp18-m2.md).
+Confirm the HMI type string / type id against [cts602/README.md](cts602/README.md). Attach debug logs and plate photos as described in [CONTRIBUTING.md](../CONTRIBUTING.md). Type **32** (VP18 M2) is included in NilanHub; see [vp18-m2.md](cts602/vp18-m2.md).
 
 ## CO2 always 0?
 
@@ -69,11 +69,11 @@ No CO2 module installed, or the entity is not applicable. Hide the entity in the
 
 ## Norwegian language (bokmål) missing strings?
 
-Use Home Assistant language **Norsk bokmål** (`nb`). This fork ships `translations/nb.json` (renamed from `no.json`).
+Use Home Assistant language **Norsk bokmål** (`nb`). NilanHub ships `translations/nb.json` (renamed from `no.json`).
 
 ## Danish language missing setup strings?
 
-Use Home Assistant language **Dansk** (`da`). From **1.3.17** this fork ships `translations/da.json` for config-flow menus (entity names fall back to English when not translated).
+Use Home Assistant language **Dansk** (`da`). From **1.3.17** NilanHub ships `translations/da.json` for config-flow menus (entity names fall back to English when not translated).
 
 ## Slave 4 / floor / GEO missing on Compact P?
 

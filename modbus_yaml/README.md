@@ -1,6 +1,6 @@
 # Per-board Modbus YAML (2015 and up)
 
-Reference / fallback Home Assistant **Modbus** YAML aligned with this fork’s Python maps. **Not** one file for every board: fan encodings differ.
+Reference / fallback Home Assistant **Modbus** YAML aligned with NilanHub Python maps. **Not** one file for every board: fan encodings differ.
 
 ## Pick one file
 
