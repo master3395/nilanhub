@@ -41,8 +41,8 @@ input_number:
     step: 0.5
     unit_of_measurement: "°C"
     icon: mdi:thermometer
-    # Comfort band midpoint (22 to 23 C). Live state may already exist; set via UI/service too.
-    initial: 22.5
+    # Preferred room target. Live state may already exist; set via UI/service too.
+    initial: 23.0
     mode: slider
 
   cts700_ai_pref_dhw_c:
@@ -72,7 +72,7 @@ input_number:
     step: 0.5
     unit_of_measurement: "°C"
     icon: mdi:thermometer-low
-    # Preferred comfort band lower bound (22 to 23 C).
+    # Preferred comfort band lower bound (default 22 C).
     initial: 22.0
     mode: box
 
@@ -83,8 +83,8 @@ input_number:
     step: 0.5
     unit_of_measurement: "°C"
     icon: mdi:thermometer-high
-    # Preferred comfort band upper bound (22 to 23 C).
-    initial: 23.0
+    # Preferred comfort band upper bound (default 26 C).
+    initial: 26.0
     mode: box
 
   cts700_ai_quiet_start_hour:
@@ -150,7 +150,7 @@ input_text:
     name: "CTS700 AI notater"
     max: 255
     icon: mdi:note-text-outline
-    initial: "Ca. 60 m2: hoy treghet. Preferert rom 22 til 23 C (mal 22.5). Kjoling og vifte tar timer. Ver i forkant (lag ca. 3 t)."
+    initial: "Ca. 60 m2: hoy treghet. Folg live AI min, preferert og maks. Kjoling og vifte tar timer. Ver i forkant (lag ca. 3 t)."
 
   cts700_ai_constraints:
     name: "CTS700 AI begrensninger"
@@ -341,7 +341,7 @@ script:
                   entity_id: input_number.cts700_ai_pref_room_c
                 data:
                   value: >-
-                    {{ [[room_c | float(22.5), 16] | max, 26] | min }}
+                    {{ [[room_c | float(23), 16] | max, 26] | min }}
           - conditions:
               - condition: template
                 value_template: "{{ dhw_c is defined and dhw_c is not none }}"

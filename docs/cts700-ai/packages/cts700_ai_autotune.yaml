@@ -122,9 +122,9 @@ script:
             {{ quiet_on and (not already) and to_q <= lag_h }}
           effective_quiet: "{{ (in_quiet | bool) or (approaching_quiet | bool) }}"
           pref_room: >-
-            {% set p = states('input_number.cts700_ai_pref_room_c') | float(22.5) %}
+            {% set p = states('input_number.cts700_ai_pref_room_c') | float(23) %}
             {% set mn = states('input_number.cts700_ai_pref_min_room_c') | float(22) %}
-            {% set mx = states('input_number.cts700_ai_pref_max_room_c') | float(23) %}
+            {% set mx = states('input_number.cts700_ai_pref_max_room_c') | float(26) %}
             {{ [[p, mn] | max, mx] | min }}
           room_sp: "{{ state_attr('climate.nilan_cts700_nordic_hvac', 'temperature') | float(none) }}"
           room_cur: >-
@@ -149,13 +149,13 @@ script:
             {% if cur is not number %}
               {% set cur = state_attr('climate.nilan_cts700_nordic_hvac', 'current_temperature') | float(none) %}
             {% endif %}
-            {% set pref = states('input_number.cts700_ai_pref_room_c') | float(22.5) %}
+            {% set pref = states('input_number.cts700_ai_pref_room_c') | float(23) %}
             {% set warm = (out is number and out >= 18) or (cur is number and cur >= (pref + 0.3)) %}
             {{ warm and afternoon and (window or h >= 14) }}
           room_target: >-
-            {% set pref = states('input_number.cts700_ai_pref_room_c') | float(22.5) %}
+            {% set pref = states('input_number.cts700_ai_pref_room_c') | float(23) %}
             {% set mn = states('input_number.cts700_ai_pref_min_room_c') | float(22) %}
-            {% set mx = states('input_number.cts700_ai_pref_max_room_c') | float(23) %}
+            {% set mx = states('input_number.cts700_ai_pref_max_room_c') | float(26) %}
             {% set base = [[pref, mn] | max, mx] | min %}
             {% set lag_h = states('input_number.cts700_ai_lag_hours') | float(3) %}
             {% set h = now().hour | int %}
@@ -204,7 +204,7 @@ script:
               {% if cur is not number %}
                 {% set cur = state_attr('climate.nilan_cts700_nordic_hvac', 'current_temperature') | float(none) %}
               {% endif %}
-              {% set pref_r = states('input_number.cts700_ai_pref_room_c') | float(22.5) %}
+              {% set pref_r = states('input_number.cts700_ai_pref_room_c') | float(23) %}
               {% set warm = (out is number and out >= 18) or (cur is number and cur >= (pref_r + 0.3)) %}
               {% set cool_ahead = warm and afternoon and (window or h >= 14) %}
               {% if cool_ahead %}
@@ -218,9 +218,9 @@ script:
           fan_db: "{{ states('input_number.cts700_ai_fan_deadband_pct') | float(5) }}"
           auto_mode: "{{ is_state('input_boolean.nilan_auto_mode', 'on') }}"
           want_room: >-
-            {% set pref = states('input_number.cts700_ai_pref_room_c') | float(22.5) %}
+            {% set pref = states('input_number.cts700_ai_pref_room_c') | float(23) %}
             {% set mn = states('input_number.cts700_ai_pref_min_room_c') | float(22) %}
-            {% set mx = states('input_number.cts700_ai_pref_max_room_c') | float(23) %}
+            {% set mx = states('input_number.cts700_ai_pref_max_room_c') | float(26) %}
             {% set base = [[pref, mn] | max, mx] | min %}
             {% set lag_h = states('input_number.cts700_ai_lag_hours') | float(3) %}
             {% set h = now().hour | int %}
@@ -249,9 +249,9 @@ script:
             {% endif %}
           need_room: >-
             {% set sp = state_attr('climate.nilan_cts700_nordic_hvac', 'temperature') | float(none) %}
-            {% set pref = states('input_number.cts700_ai_pref_room_c') | float(22.5) %}
+            {% set pref = states('input_number.cts700_ai_pref_room_c') | float(23) %}
             {% set mn = states('input_number.cts700_ai_pref_min_room_c') | float(22) %}
-            {% set mx = states('input_number.cts700_ai_pref_max_room_c') | float(23) %}
+            {% set mx = states('input_number.cts700_ai_pref_max_room_c') | float(26) %}
             {% set base = [[pref, mn] | max, mx] | min %}
             {% set lag_h = states('input_number.cts700_ai_lag_hours') | float(3) %}
             {% set h = now().hour | int %}
@@ -296,7 +296,7 @@ script:
               {% if cur is not number %}
                 {% set cur = state_attr('climate.nilan_cts700_nordic_hvac', 'current_temperature') | float(none) %}
               {% endif %}
-              {% set pref_r = states('input_number.cts700_ai_pref_room_c') | float(22.5) %}
+              {% set pref_r = states('input_number.cts700_ai_pref_room_c') | float(23) %}
               {% set warm = (out is number and out >= 18) or (cur is number and cur >= (pref_r + 0.3)) %}
               {% set cool_ahead = warm and afternoon and (window or h >= 14) %}
               {% set target = [[pref + 10, 25] | max, 80] | min if cool_ahead else pref %}
@@ -418,9 +418,9 @@ automation:
       - platform: template
         value_template: >-
           {% set cur = states('sensor.nilan_cts700_nordic_return_air_temperature_t3') | float(none) %}
-          {% set pref = states('input_number.cts700_ai_pref_room_c') | float(22.5) %}
+          {% set pref = states('input_number.cts700_ai_pref_room_c') | float(23) %}
           {% set mn = states('input_number.cts700_ai_pref_min_room_c') | float(22) %}
-          {% set mx = states('input_number.cts700_ai_pref_max_room_c') | float(23) %}
+          {% set mx = states('input_number.cts700_ai_pref_max_room_c') | float(26) %}
           {% set target = [[pref, mn] | max, mx] | min %}
           {{ cur is number and (cur - target) | abs >= 1.5 }}
         for:
